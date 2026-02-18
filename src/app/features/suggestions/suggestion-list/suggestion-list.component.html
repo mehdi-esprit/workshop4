@@ -1,0 +1,32 @@
+<div class="suggestion-list-container">
+    <h2>Liste des Suggestions</h2>
+
+    <a routerLink="/suggestions/add" class="btn-add">Ajouter suggestion</a>
+
+    <table *ngIf="suggestions.length > 0" class="suggestions-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>Catégorie</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Likes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let s of suggestions">
+                <td>{{ s.id }}</td>
+                <td>{{ s.title }}</td>
+                <td>{{ s.description }}</td>
+                <td>{{ s.category }}</td>
+                <td>{{ s.date | date:'dd/MM/yyyy' }}</td>
+                <td>{{ s.status }}</td>
+                <td>{{ s.nbLikes }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p *ngIf="suggestions.length === 0" class="no-data">Aucune suggestion pour le moment.</p>
+</div>
